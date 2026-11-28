@@ -1,0 +1,180 @@
+﻿CS526 Homework Assignment 7
+Boston University Metropolitan College
+ 
+Submission
+ 
+Put all of your code, input files, readme.txt and screenshots for this
+assignment in your git repository, in either:
+    • a directory named Homework7 on your main branch, or
+    • a branch named Homework7.
+Use exactly one of these, and use the name Homework7 exactly as written.
+ 
+Write one readme.txt for the whole assignment, with a separate section
+for each problem. For every program it must give the exact command used
+to run it from a terminal, for example:
+ 
+    python3 merge_sort.py inputs/small.txt
+ 
+Rules for all problems:
+    • You may not use sort(), sorted(), heapq, or any other library
+      sorting or priority queue code. Write the algorithms yourself.
+    • Each program must read its input from a file named on the command
+      line and must not ask the user for input while it runs.
+ 
+ 
+Problem 1 (25 pts)
+ 
+• Implement Merge Sort, Quick Sort and Insertion Sort
+ 
+Write three programs, one for each algorithm, that sort a list of
+integers into increasing order.
+ 
+Input files: an input file holds integers, one per line. The integers
+may be negative and may repeat. Create at least three input files of
+your own:
+    • small:  15 integers
+    • medium: 50 integers
+    • large:  500 integers
+At least one of the files must contain repeated values. Each program
+must be run on all three files. Commit the input files with your code.
+ 
+Output: each program must print the input values in the order they
+appear in the file, then the sorted values.
+ 
+Quick sort: you may choose any pivot rule (first element, last element,
+random, median of three, etc.). State your choice in the readme.txt.
+ 
+Screenshots: provide a screenshot of each program running on each of
+your three input files (nine screenshots in all). For the 500-value
+file the program must print every value, but the screenshot may show
+only the start and end of the output.
+ 
+In your readme.txt:
+    • Describe the central idea of each algorithm: how merge sort
+      merges, how quick sort partitions around its pivot, and how
+      insertion sort inserts each value into the sorted part.
+ 
+ 
+Problem 2 (25 pts)
+ 
+• Research and Implement Radix Sort
+ 
+Write a program that sorts a list of non-negative integers into
+increasing order using least-significant-digit (LSD) radix sort. Each
+digit pass must use a stable sort, such as counting sort, that you
+write yourself. You may use any base (radix), such as 10; state your
+choice in the readme.txt.
+ 
+Input files: the same format as Problem 1, except that every value is
+a non-negative integer (0 or greater). Create at least three input
+files of your own with 15, 50 and 500 integers. At least one file must
+contain repeated values, and at least one must contain values with
+different numbers of digits (for example 7, 42 and 9001).
+ 
+Output and screenshots: the same as Problem 1. Print the input values,
+then the sorted values, and provide a screenshot for each of your three
+input files.
+ 
+In your readme.txt:
+    • Describe how radix sort works and why each digit pass must be
+      stable.
+ 
+ 
+Problem 3 (50 pts)
+ 
+• Stable Matching with the Gale-Shapley Algorithm
+ 
+You are building a dating web service with n men and n women. Every
+man ranks all n women in order of preference, and every woman ranks all
+n men in order of preference. Your program must pair each man with
+exactly one woman so that the matching is stable.
+ 
+A matching is unstable if there is a man M and a woman W who are not
+paired with each other, but M prefers W to the woman he is paired with
+AND W prefers M to the man she is paired with. A matching is stable if
+no such pair exists.
+ 
+Implement the Gale-Shapley algorithm with the men proposing:
+ 
+    1. At the start, everyone is unmatched.
+    2. While some man is unmatched and has not yet proposed to every
+       woman, pick any such man M. M proposes to the woman W he ranks
+       highest among the women he has not yet proposed to. (He proposes
+       to her whether or not she is already matched.)
+          • If W is unmatched, she accepts and M and W become matched.
+          • If W is matched to M' and she prefers M to M', she breaks off
+            with M', who becomes unmatched, and M and W become matched.
+          • Otherwise W rejects M and M stays unmatched.
+    3. When no unmatched man remains, output the matching.
+ 
+A man never proposes to the same woman twice. A woman, once matched,
+stays matched; she only ever trades up to a man she prefers.
+ 
+The order in which unmatched men are chosen does not change the final
+matching, so you may process them one at a time or in rounds. With men
+proposing, every man gets the best partner he can have in any stable
+matching, and your output must match this result exactly.
+ 
+Input format:
+ 
+    • The first line is n, the number of men (which is also the number
+      of women).
+    • The next n lines are the men. The next n lines after that are the
+      women.
+    • Each of these lines starts with the person's name, followed by
+      the names of all n people of the opposite sex in order of
+      preference, most preferred first.
+    • Names are single words separated by spaces. They are case
+      sensitive, and every name in the file is different.
+    • Blank lines are ignored.
+ 
+For example, with n = 2:
+ 
+    2
+    Adam Beth Cara
+    Dave Beth Cara
+    Beth Dave Adam
+    Cara Adam Dave
+ 
+Adam and Dave both rank Beth first. Beth prefers Dave, so the stable
+matching is Dave with Beth and Adam with Cara.
+ 
+Output format: first print the input, then print the matching as one
+line per couple in the form
+ 
+    <man> <woman>
+ 
+with the couples listed in the same order the women appear in the
+input file. The example above prints:
+ 
+    Dave Beth
+    Adam Cara
+ 
+Invalid input: if the input file is invalid, your program must print an
+error message that says what is wrong and stop. It must not crash with
+a Python traceback. A file is invalid if any of these is true:
+    • the first non-blank line is not a positive integer n
+    • there are not exactly 2n person lines after it
+    • a man's list is not exactly the n women, each listed once, or a
+      woman's list is not exactly the n men, each listed once
+    • a name appears more than once as a person
+ 
+Supplied input files: run your program on each of these and show the
+results:
+    • marraige_ten.txt     (n = 10)
+    • marriage_hundred.txt (n = 100)
+    • marraige_thousand.txt (n = 1000)
+    • badInput.txt         (invalid; your program must report an error)
+For the hundred and thousand files you may write the output to a file
+and show the start and end of it, but the program must produce every
+couple.
+ 
+Screenshots: provide a screenshot of your program running on each of
+the supplied files.
+ 
+In your readme.txt:
+    • Explain your code: the data structures you use for the men's
+      preferences, the women's rankings, the current matches, and the
+      list of unmatched men.
+    • Explain why the final matching is stable.
+    • Give the exact command used to run your program on an input file.

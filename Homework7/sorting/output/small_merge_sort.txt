@@ -1,0 +1,7 @@
+Merge sort: sorting/small.txt (15 values)
+
+Input values (in file order):
+ 12  -5   7   0  33  -5  18   7 -21   4  99   0  -1   7  15
+
+Sorted values:
+-21  -5  -5  -1   0   0   4   7   7   7  12  15  18  33  99

@@ -1,0 +1,10 @@
+Input (marriage/assignment_example.txt):
+2
+Adam Beth Cara
+Dave Beth Cara
+Beth Dave Adam
+Cara Adam Dave
+
+Stable matching (men proposing), one couple per line in the order the women appear:
+Dave Beth
+Adam Cara

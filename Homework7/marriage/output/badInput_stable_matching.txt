@@ -1,0 +1,1 @@
+Error in marriage/badInput.txt: n = 10, so there must be 20 person lines (10 men, then 10 women), but there are 23
