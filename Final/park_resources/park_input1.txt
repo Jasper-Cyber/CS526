@@ -1,0 +1,13 @@
+Gate Lodge Lake Barn Ridge Falls Camp
+Gate Lodge 6
+Gate Lake 2
+Lodge Lake 5
+Lodge Barn 3
+Lake Barn 4
+Lake Ridge 9
+Barn Ridge 7
+Barn Falls 8
+Ridge Falls 2
+Ridge Camp 6
+Falls Camp 5
+Gate Camp 12

@@ -1,0 +1,7 @@
+North East South West
+North East 5
+East South 5
+South North 5
+South West 5
+West North 5
+East West 5

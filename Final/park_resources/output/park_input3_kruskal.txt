@@ -1,0 +1,5 @@
+Trails to pave:
+  North East 5
+  East South 5
+  South West 5
+Total cost: 15

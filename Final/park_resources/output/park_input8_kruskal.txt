@@ -1,0 +1,21 @@
+Trails to pave:
+  Glen Marsh 1
+  Spring Barn 1
+  Camp Bluff 1
+  Falls Fern 2
+  Tower Falls 4
+  Rock Spring 5
+  Cove Marsh 8
+  Glen Gate 10
+  Pine Camp 11
+  Barn Fern 11
+  Dock Glen 13
+  Marsh Tower 14
+  Oak Gate 14
+  Barn Pine 15
+  Bluff Lodge 20
+  Mill Oak 22
+  Lake Fern 23
+  Ridge Marsh 25
+  Tower Peak 30
+Total cost: 230

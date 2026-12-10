@@ -1,0 +1,461 @@
+﻿CS526 Final Exam
+Boston University Metropolitan College
+
+Submission
+
+Put all of your code, input files, readme.txt and screenshots for this
+assignment in your git repository, in either:
+    • a directory named Final on your main branch, or
+    • a branch named as it.
+Use exactly one of these, and use the name exactly as written.
+
+Write one readme.txt for the whole exam, with a separate section for
+each problem. For every program it must give the exact command used to
+run it from a terminal, for example:
+
+    python3 ski.py ski_input1.txt
+or
+    python3 ski.py < ski_input1.txt
+
+Rules for all problems:
+    • Each program must read its input either from a file named on the
+      command line or from standard input (stdin) redirected from a
+      file. It must not ask the user for input while it runs.
+
+
+Problem 1
+
+• The Longest Ski Run
+
+You are an elite (and wealthy) downhill skier, looking for adventure on
+a remote mountain. Your private helicopter will drop you off at a
+location of your choosing on the mountain. The mountain is represented
+as an m x n array of altitude values. Design an algorithm that
+determines the longest path you can follow down the mountain, such that
+each successive cell in your path has an altitude lower than the
+previous cell. Each cell has up to eight neighbors, immediately
+adjacent horizontally, vertically, or diagonally.
+
+Hint: Considered as a graph, once you produce a useful linear
+representation and arrangement, you can apply dynamic programming to
+identify the longest path.
+
+Input format:
+
+    • The first line is m, the number of rows.
+    • The second line is n, the number of columns.
+    • Then m lines follow. The i-th of these lines holds n integers,
+      separated by spaces, giving the i-th row of altitude values.
+    • You may assume that m and n are each no greater than 1000.
+    • You may assume that each altitude is a non-negative integer that
+      fits in a 32-bit integer.
+
+For example:
+
+    4
+    5
+    4 8 7 9 8
+    6 5 10 12 11
+    3 6 15 11 12
+    1 4 9 13 10
+
+Output: a single line containing the length of the longest ski path
+that can be constructed. The length of a path is the number of cells
+on the path minus one: moving from a cell to any of its 8 neighbors
+(horizontal, vertical or diagonal) counts as one step of the path. The
+example above prints 9, because its longest path visits 10 cells.
+
+Supplied input files: run your program on each of these and show the
+results:
+    • ski_input1.txt
+    • ski_input2.txt
+    • ski_input3.txt
+    • ski_input4.txt
+    • ski_input5.txt
+    • ski_input6.txt
+    • ski_input7.txt
+    • ski_input8.txt
+
+Screenshots: provide a screenshot of your program running on each of
+the supplied files.
+
+In your readme.txt:
+    • Explain the heart of your algorithm and specifically
+      explain how you turn the mountain into a graph and the order in
+      which you process the cells.
+
+
+Problem 2
+
+• Save the Village from Flooding
+
+Save the village from flooding! The dam is weakening! You are the only
+person with the skills to fix cracks in the dam. Cracks of different
+sizes appear at different times. Every time unit they remain unfixed,
+they get a little larger. You can work fast enough to fix one crack
+every time unit. Each time unit, the ground in the village can absorb
+some of the incoming water, but if the total floodwaters reach or
+exceed a certain level, the village must be evacuated.
+
+Design an algorithm to determine if you will be able to fix
+all of the cracks in the dam without the village being forced to
+evacuate.
+
+Rules of the simulation:
+
+You can fix one crack per time unit. You may fix a crack in the same
+time unit that it appears, or leave it for a later time unit. More than
+one crack may appear in the same time unit. (The problem is trivial if
+this does not happen.)
+
+In each time unit t, these steps happen in this order:
+
+    1. All new cracks that appear in time unit t appear at the
+       beginning of the time unit.
+    2. You instantly fix one crack, chosen from the cracks that
+       appeared in time unit t or earlier and have not been fixed yet.
+    3. The floodwaters in the village are adjusted in a single
+       calculation: add the total size of all the unfixed cracks, then
+       subtract the amount that drains in one time unit. The
+       floodwaters can never go below zero (you can't drain water that
+       isn't present). If the floodwaters now equal or exceed the
+       threshold, the village is flooded and must be evacuated at
+       that point.
+    4. All of the remaining unfixed cracks increase in size by 1. This
+       happens all at once as the time unit ends.
+
+Water keeps draining in time units when no unfixed cracks are present.
+
+Input format:
+
+    • The first line is n, the number of cracks that occur in the dam.
+    • The second line is a positive integer: the threshold (units of
+      water) for how much flooding the village can withstand. If the
+      floodwaters equal or exceed this threshold, the village is
+      flooded and must be evacuated.
+    • The third line is a positive integer: the amount of water (units
+      of water) that drains out of the village each time unit.
+    • Then n lines follow, one per crack. Each line holds 2 values
+      separated by a space:
+          • the time unit in which the crack appears, a non-negative
+            integer
+          • the initial size of the crack, a positive integer. This is
+            the number of units of water that can flow through it in
+            one time unit.
+    • The cracks are listed in non-decreasing order of the time they
+      appear.
+    • You may assume that n is no greater than 1,000,000 and that each
+      input value fits in a 32-bit integer.
+
+Output format:
+
+    • If flooding occurs, print three lines: the word FLOOD, then the
+      time unit in which the flooding happened, then the total units
+      of floodwater present when it happened.
+    • If flooding does not occur, print two lines: the word SAFE, then
+      the maximum value the floodwaters ever reached.
+
+Example 1 (flood_1.txt):
+
+    2
+    10
+    3
+    0 7
+    0 8
+
+    Time 0: both cracks appear. Fix the size 8 crack. The water is
+            0 + 7 - 3 = 4. The size 7 crack grows to 8.
+    Time 1: fix the size 8 crack. The water is 4 + 0 - 3 = 1.
+
+    All cracks are fixed and the water never reached 10, so the output
+    is:
+
+    SAFE
+    4
+
+Example 2 (flood_2.txt):
+
+    3
+    11
+    2
+    0 7
+    0 8
+    1 9
+
+    Time 0: fix the size 8 crack. The water is 0 + 7 - 2 = 5. The size
+            7 crack grows to 8.
+    Time 1: a size 9 crack appears. Fix it. The water is 5 + 8 - 2 = 11,
+            which reaches the threshold of 11. (Fixing the size 8 crack
+            instead gives 5 + 9 - 2 = 12, which also floods.)
+
+    The output is:
+
+    FLOOD
+    1
+    11
+
+Supplied input files: run your program on each of the files flood_1.txt
+through flood_12.txt in the flood_inputs directory and show the
+results. Files flood_8.txt, flood_9.txt and flood_10.txt each hold
+close to 1,000,000 cracks, so your program must be efficient enough to
+finish on them.
+
+Screenshots: provide a screenshot of your program running on each of
+the supplied files.
+
+In your readme.txt:
+    • Explain the heart of your algorithm and specifically
+      explain which crack you choose to fix in each time unit and why
+      that choice gives the least flooding.
+    • Explain what time optimization you used to achieve faster
+      performance on the large input files
+
+
+Problem 3
+
+• Paving the Park Trails Using Kruskal's Algorithm
+
+A state park wants to pave trails so that visitors can walk between all
+of its sites on a paved surface, and it wants to spend as little as
+possible. The rangers have surveyed the park and listed every trail
+that could be paved between two sites, along with its cost in thousands
+of dollars. A visitor can get between any two sites through a chain of
+paved trails, so not every trail needs to be paved. For example:
+
+    Sites: Gate, Lodge, Lake, Barn, Ridge, Falls, Camp
+
+    Trail           Cost      Trail           Cost      Trail          Cost
+    Gate  - Lodge    6        Lake  - Ridge    9        Ridge - Camp    6
+    Gate  - Lake     2        Barn  - Ridge    7        Falls - Camp    5
+    Lodge - Lake     5        Barn  - Falls    8        Gate  - Camp   12
+    Lodge - Barn     3        Ridge - Falls    2
+    Lake  - Barn     4
+
+Write a program that uses Kruskal's algorithm to choose the trails that
+connect every site at the lowest total cost.
+
+Input format: the first line lists the site names, separated by spaces.
+Each line after that is one trail, written as two site names and a
+whole-number cost, separated by spaces. The example above is the input:
+
+    Gate Lodge Lake Barn Ridge Falls Camp
+    Gate Lodge 6
+    Gate Lake 2
+    Lodge Lake 5
+    Lodge Barn 3
+    Lake Barn 4
+    Lake Ridge 9
+    Barn Ridge 7
+    Barn Falls 8
+    Ridge Falls 2
+    Ridge Camp 6
+    Falls Camp 5
+    Gate Camp 12
+
+The same pair of sites may appear on more than one trail line, with
+different costs and with the names in either order, and a trail line
+may name the same site twice.
+
+Output format: print the trails you pave in the order Kruskal's
+algorithm accepts them, each written as it appears in the input,
+followed by the total cost. The example above produces:
+
+    Trails to pave:
+      Gate Lake 2
+      Ridge Falls 2
+      Lodge Barn 3
+      Lake Barn 4
+      Falls Camp 5
+      Barn Ridge 7
+    Total cost: 23
+
+If two trails have the same cost, consider them in the order they
+appear in the input. If the trails cannot connect every site, print
+
+    Cannot connect all sites
+
+A park with a single site needs no trails and has a total cost of 0:
+
+    Trails to pave:
+    Total cost: 0
+
+Your solution must follow these rules:
+    • Use your own union-find (disjoint set) structure to decide whether
+      a trail would create a cycle. You may not use networkx or any
+      other library graph, spanning tree, or union-find code.
+    • You may use sorted() or sort() to order the trails by cost.
+    • Stop as soon as every site is connected.
+
+Supplied input files: run your program on each of the files
+park_input1.txt through park_input8.txt in the park_resources directory
+and show the results.
+
+Screenshots: provide a screenshot of your program running on each of
+the supplied files.
+
+In your readme.txt:
+    • Explain how your union-find structure works and how it detects a
+      cycle.
+    • Describe the heart of your algorithm
+
+
+Answer Key: Runs of Each Supplied Input
+
+Each run below shows the command used and the correct output.
+
+Problem 1 (ski.py)
+
+$ python3 ski.py < ski-inputs/ski_input1.txt
+9
+
+$ python3 ski.py < ski-inputs/ski_input2.txt
+10
+
+$ python3 ski.py < ski-inputs/ski_input3.txt
+273
+
+$ python3 ski.py < ski-inputs/ski_input4.txt
+0
+
+$ python3 ski.py < ski-inputs/ski_input5.txt
+0
+
+$ python3 ski.py < ski-inputs/ski_input6.txt
+35
+
+$ python3 ski.py < ski-inputs/ski_input7.txt
+5
+
+$ python3 ski.py < ski-inputs/ski_input8.txt
+761
+
+Problem 2 (flood.py)
+
+$ python3 flood.py < flood_inputs/flood_1.txt
+SAFE
+4
+
+$ python3 flood.py < flood_inputs/flood_2.txt
+FLOOD
+1
+11
+
+$ python3 flood.py < flood_inputs/flood_3.txt
+SAFE
+19
+
+$ python3 flood.py < flood_inputs/flood_4.txt
+FLOOD
+7
+51
+
+$ python3 flood.py < flood_inputs/flood_5.txt
+SAFE
+207
+
+$ python3 flood.py < flood_inputs/flood_6.txt
+FLOOD
+439
+200844
+
+$ python3 flood.py < flood_inputs/flood_7.txt
+SAFE
+939866
+
+$ python3 flood.py < flood_inputs/flood_8.txt
+FLOOD
+293654
+1001542
+
+$ python3 flood.py < flood_inputs/flood_9.txt
+SAFE
+293118
+
+$ python3 flood.py < flood_inputs/flood_10.txt
+SAFE
+471404420
+
+$ python3 flood.py < flood_inputs/flood_11.txt
+SAFE
+0
+
+$ python3 flood.py < flood_inputs/flood_12.txt
+FLOOD
+3
+50
+
+Problem 3 (kruskal.py)
+
+$ python3 kruskal.py < park_resources/park_input1.txt
+Trails to pave:
+  Gate Lake 2
+  Ridge Falls 2
+  Lodge Barn 3
+  Lake Barn 4
+  Falls Camp 5
+  Barn Ridge 7
+Total cost: 23
+
+$ python3 kruskal.py < park_resources/park_input2.txt
+Trails to pave:
+Total cost: 0
+
+$ python3 kruskal.py < park_resources/park_input3.txt
+Trails to pave:
+  North East 5
+  East South 5
+  South West 5
+Total cost: 15
+
+$ python3 kruskal.py < park_resources/park_input4.txt
+Cannot connect all sites
+
+$ python3 kruskal.py < park_resources/park_input5.txt
+Trails to pave:
+  Ridge Falls 2
+  Lake Barn 3
+  Gate Lodge 4
+  Barn Ridge 6
+  Falls Gate 7
+Total cost: 22
+
+$ python3 kruskal.py < park_resources/park_input6.txt
+Trails to pave:
+  Gate Lodge 2
+  Gate Lake 4
+  Lake Tower 50
+Total cost: 56
+
+$ python3 kruskal.py < park_resources/park_input7.txt
+Trails to pave:
+  Gate Lodge 1
+  Ridge Falls 1
+  Lodge Lake 2
+  Falls Camp 2
+  Lake Barn 3
+  Camp Peak 3
+  Barn Ridge 40
+Total cost: 52
+
+$ python3 kruskal.py < park_resources/park_input8.txt
+Trails to pave:
+  Glen Marsh 1
+  Spring Barn 1
+  Camp Bluff 1
+  Falls Fern 2
+  Tower Falls 4
+  Rock Spring 5
+  Cove Marsh 8
+  Glen Gate 10
+  Pine Camp 11
+  Barn Fern 11
+  Dock Glen 13
+  Marsh Tower 14
+  Oak Gate 14
+  Barn Pine 15
+  Bluff Lodge 20
+  Mill Oak 22
+  Lake Fern 23
+  Ridge Marsh 25
+  Tower Peak 30
+Total cost: 230
