@@ -1,12 +1,12 @@
-﻿CS526 Final Exam
+CS526 Final Exam
 Boston University Metropolitan College
 
 Submission
 
 Put all of your code, input files, readme.txt and screenshots for this
-assignment in your git repository, in either:
+exam in your git repository, in either:
     • a directory named Final on your main branch, or
-    • a branch named as it.
+    • a branch named Final.
 Use exactly one of these, and use the name exactly as written.
 
 Write one readme.txt for the whole exam, with a separate section for
